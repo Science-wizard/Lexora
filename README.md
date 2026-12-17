@@ -2699,3 +2699,41 @@ The ultimate objective is to make English feel natural rather than mechanically 
 **LEXORA — The Art of Language.**
 
 *Begin with a word. End with a world.*
+
+---
+
+# IMPLEMENTATION — THE BUILD (2026)
+
+The specification above is now a working application. Stack: **Vite + React 19 + TypeScript + Tailwind CSS v4 + Framer Motion + Lucide + Zustand** (persisted to LocalStorage). Dark Academia is the default theme; Light and Parchment themes are included and persisted.
+
+## Run it
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build into docs/ (GitHub Pages: main /docs)
+```
+
+No backend or API keys are required. Progress, drafts, SRS scheduling, streaks and theme persist locally (`lexora-store-v1`).
+
+## What is alive in this build
+
+- **Landing page** — hero, Word of the Day, the six CEFR stages, the Lexora Method, and entrances to every room.
+- **Dashboard** — Continue Learning, weekly activity, streak (computed from real activity days), lessons/words/grammar counts, level progress, achievements and weak areas derived from your actual answers.
+- **The Academy (A1–C2)** — all six levels with objectives, full module syllabi and progress. Featured lessons are complete learning objects (concept → purpose → structure → examples with audio → common mistakes → assessed practice): six at A1 and representative lessons through C2. Additional modules show their full syllabus and unlock in sequence as the curriculum expands — the data model (`src/data/lessons.ts`) is built for adding lessons without restructuring.
+- **Grammar Academy** — all **50 modules** (Parts I–X) grouped and searchable, each with concept, rule, purpose, correct models, error diagnosis and guided exercises with explained answers.
+- **Grammar Error Laboratory** — broken sentences diagnosed fault by fault (what / why / rule / correction), hardest case included from §10, followed by targeted drills for your weak topics.
+- **Vocabulary Library** — 37 full entries (IPA, part of speech, meaning, simple explanation, example, synonyms, antonyms, word family, collocations, CEFR level, collection) with search/filter, favourites, flip flashcards and a spaced-repetition scheduler, a daily word, and a vocabulary quiz.
+- **Reading Room** — six passages A1–C2 (graded story to Swift/Woolf study texts). Gold-underlined words define themselves in context and can be marked learned into SRS; comprehension questions explain every answer over a distraction-free parchment page.
+- **Writing Studio** — six levelled prompts with sentence starters, model answers, live word/sentence counts, auto-saved drafts, and an honest self-assessment checklist (no pretend AI marking, per §15).
+- **Listening Lab** — a real player using the Web Speech API: play/pause scripts at 0.7×/0.95×/1.25×, per-sentence replay, optional transcript, and comprehension questions.
+- **Speaking Lab** — model audio (speech synthesis), shadow-aloud practice, pronunciation drills, and browser SpeechRecognition where available, with a word-overlap practice signal explicitly labelled as practice — not CEFR certification (§17).
+- **Assessments** — shuffled 8-question sittings from a tagged bank; scoring, explanations, and weak-area logging that feeds the Revision Centre.
+- **My Progress / Revision Centre / Settings** — honest analytics from your own activity, due-word SRS queue, targeted drills for missed topics, learner name, three themes, and a guarded full reset.
+
+## Honest scope notes
+
+- British English is the reference standard, with American variants noted (grammar modules 40–47, 45).
+- A1 is the fully-journeyed level; A2–C2 ship with complete featured lessons plus full syllabi, per the phased roadmap in §25–26 — quality over hundreds of hollow pages.
+- Listening uses your device’s text-to-speech voices rather than bundled recordings; Speaking recognition depends on browser support (Chrome best) and degrades gracefully.
+- `docs/` is the production build output for GitHub Pages (branch `main`, folder `/docs`).
